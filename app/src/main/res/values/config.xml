@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TAKIMO</string>
+    <string name="base_url">https://takimo.atexdevs.net</string>
+    <string name="start_path">/frontend/dashboard.php</string>
+    <string name="splash_text">Kat vityèl prepeye an USD</string>
+    <string name="channel_name">Notifikasyon TAKIMO</string>
+    <string name="realtime_text">Notifikasyon an tan reyèl aktif</string>
+    <string name="offline_text">Pa gen koneksyon entènèt. Tcheke koneksyon ou epi eseye ankò.</string>
+    <string name="retry">Eseye ankò</string>
+    <color name="splash_bg">#071B49</color>
+    <color name="splash_text">#FFFFFF</color>
+    <color name="brand">#04132F</color>
+    <color name="notif_color">#1D5BD8</color>
+    <integer name="splash_ms">1500</integer>
+</resources>
