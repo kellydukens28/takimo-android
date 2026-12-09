@@ -1,5 +1,6 @@
 package com.takimo.app;
 
+import android.os.Build;
 import android.app.job.JobInfo;
 import android.app.job.JobParameters;
 import android.app.job.JobScheduler;
@@ -12,7 +13,7 @@ public class NotifyJob extends JobService {
     static final int JOB_ID = 7301;
 
     static void schedule(Context c) {
-        JobScheduler js = c.getSystemService(JobScheduler.class);
+        JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         if (js == null) return;
         for (JobInfo j : js.getAllPendingJobs()) if (j.getId() == JOB_ID) return;
         JobInfo info = new JobInfo.Builder(JOB_ID, new ComponentName(c, NotifyJob.class))
@@ -24,7 +25,7 @@ public class NotifyJob extends JobService {
     }
 
     static void cancel(Context c) {
-        JobScheduler js = c.getSystemService(JobScheduler.class);
+        JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         if (js != null) js.cancel(JOB_ID);
     }
 

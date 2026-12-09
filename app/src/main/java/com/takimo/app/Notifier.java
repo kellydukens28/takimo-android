@@ -16,7 +16,7 @@ final class Notifier {
 
     static void channels(Context c) {
         if (Build.VERSION.SDK_INT < 26) return;
-        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        NotificationManager nm = ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE));
         NotificationChannel main = new NotificationChannel(CH_MAIN, c.getString(R.string.channel_name), NotificationManager.IMPORTANCE_HIGH);
         main.enableVibration(true);
         main.setShowBadge(true);
@@ -58,7 +58,7 @@ final class Notifier {
                 .setAutoCancel(true)
                 .setContentIntent(open(c, url, id));
         if (Build.VERSION.SDK_INT < 26) b.setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
-        c.getSystemService(NotificationManager.class).notify(id, b.build());
+        ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(id, b.build());
     }
 
     private Notifier() {}

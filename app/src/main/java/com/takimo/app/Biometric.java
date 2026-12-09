@@ -49,6 +49,7 @@ final class Biometric {
 
     static void clear(Context c) {
         sp(c).edit().clear().apply();
+        if (Build.VERSION.SDK_INT < 23) return;
         try {
             KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
             ks.load(null);
@@ -84,6 +85,7 @@ final class Biometric {
 
     /** Aktive: kliyan an mete dwèt li, epi nou chifre jeton sèvè a. */
     static void enable(final Activity a, final String token, String title, String sub, final Result r) {
+        if (Build.VERSION.SDK_INT < 30) { r.done(false, "", "unsupported"); return; }
         try {
             clear(a);
             final Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
@@ -114,6 +116,7 @@ final class Biometric {
 
     /** Debloke: kliyan an mete dwèt li, epi nou dechifre jeton an pou voye l bay sèvè a. */
     static void unlock(final Activity a, String title, String sub, final Result r) {
+        if (Build.VERSION.SDK_INT < 30) { r.done(false, "", "unsupported"); return; }
         try {
             String ct = sp(a).getString("ct", ""), iv = sp(a).getString("iv", "");
             SecretKey k = key(false);

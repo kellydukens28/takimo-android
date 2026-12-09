@@ -1,5 +1,6 @@
 package com.takimo.app;
 
+import android.os.Build;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -32,7 +33,7 @@ final class RemoteConfig {
         if (v.matches("^#[0-9A-Fa-f]{6}$")) {
             try { return Color.parseColor(v); } catch (Exception ignored) { /* fallback */ }
         }
-        return c.getColor(fallbackRes);
+        return Build.VERSION.SDK_INT >= 23 ? c.getColor(fallbackRes) : c.getResources().getColor(fallbackRes);
     }
 
     static String text(Context c, String key, String fallback) {

@@ -456,7 +456,7 @@ public class MainActivity extends Activity {
                         boolean audio = false;
                         for (String r : req.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) audio = true;
                         if (!audio || req.getOrigin() == null || !isOwnUrl(req.getOrigin().toString().replaceAll("/$", "") + "/")) { req.deny(); return; }
-                        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                             req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
                         } else {
                             if (pendingMic != null) pendingMic.deny();
@@ -617,7 +617,7 @@ public class MainActivity extends Activity {
             else {
                 pendingMic.deny();
                 // Si moun nan te refize "pou tout tan", Android pa montre fenèt la ankò: ofri l louvri paramèt app la
-                if (!shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)) showMicSettingsDialog();
+                if (Build.VERSION.SDK_INT >= 23 && !shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)) showMicSettingsDialog();
             }
             pendingMic = null;
         }
